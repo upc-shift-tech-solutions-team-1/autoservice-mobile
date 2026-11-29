@@ -1,3 +1,4 @@
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -24,13 +25,21 @@ android {
         val apiBaseUrl = providers.gradleProperty("autoserviceApiUrl")
             .orElse("https://autoservice-backend-cnbd.onrender.com/api/v1/")
             .get()
+
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
-    val releaseStoreFile = providers.gradleProperty("autoserviceSigningStoreFile").orNull
-    val releaseStorePassword = providers.gradleProperty("autoserviceSigningStorePassword").orNull
-    val releaseKeyAlias = providers.gradleProperty("autoserviceSigningKeyAlias").orNull
-    val releaseKeyPassword = providers.gradleProperty("autoserviceSigningKeyPassword").orNull
+    val releaseStoreFile =
+        providers.gradleProperty("autoserviceSigningStoreFile").orNull
+
+    val releaseStorePassword =
+        providers.gradleProperty("autoserviceSigningStorePassword").orNull
+
+    val releaseKeyAlias =
+        providers.gradleProperty("autoserviceSigningKeyAlias").orNull
+
+    val releaseKeyPassword =
+        providers.gradleProperty("autoserviceSigningKeyPassword").orNull
 
     val releaseSigningReady = listOf(
         releaseStoreFile,
@@ -51,10 +60,15 @@ android {
     }
 
     buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+        }
+
         release {
             if (releaseSigningReady) {
                 signingConfig = signingConfigs.getByName("autoserviceRelease")
             }
+
             optimization {
                 enable = false
             }

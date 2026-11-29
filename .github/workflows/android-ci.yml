@@ -115,12 +115,35 @@ jobs:
       - name: Grant Gradle permission
         run: chmod +x ./gradlew
 
+      - name: Generate Lint and JaCoCo reports
+        run: |
+          ./gradlew :app:assembleDebug \
+            :app:testDebugUnitTest \
+            :app:lintDebug \
+            :app:createDebugUnitTestCoverageReport \
+            --stacktrace
+
+      - name: Verify quality reports
+        run: |
+          test -s app/build/reports/lint-results-debug.xml
+          test -s app/build/reports/coverage/test/debug/report.xml
+
+      - name: Upload quality reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: autoservice-mobile-quality-reports
+          path: |
+            app/build/reports/lint-results-debug.*
+            app/build/reports/coverage/test/debug/
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Run SonarQube analysis and Quality Gate
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
           test -n "$SONAR_TOKEN"
-          ./gradlew :app:assembleDebug :app:testDebugUnitTest sonar \
+          ./gradlew sonar \
             -Dsonar.qualitygate.wait=true \
             --stacktrace
 

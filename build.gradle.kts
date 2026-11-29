@@ -22,5 +22,29 @@ sonar {
             "sonar.host.url",
             "https://sonarcloud.io"
         )
+        property("sonar.sourceEncoding", "UTF-8")
+        property(
+            "sonar.exclusions",
+            "**/*.webp,**/*.png,**/*.jpg,**/*.jpeg,**/*.gif,**/*.ico,**/*.ttf,**/*.otf"
+        )
+    }
+}
+
+project(":app") {
+    sonar {
+        properties {
+            property(
+                "sonar.androidLint.reportPaths",
+                layout.buildDirectory.file(
+                    "reports/lint-results-debug.xml"
+                ).get().asFile.absolutePath
+            )
+            property(
+                "sonar.coverage.jacoco.xmlReportPaths",
+                layout.buildDirectory.file(
+                    "reports/coverage/test/debug/report.xml"
+                ).get().asFile.absolutePath
+            )
+        }
     }
 }
