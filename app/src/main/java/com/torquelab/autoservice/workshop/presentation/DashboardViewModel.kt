@@ -47,21 +47,21 @@ class DashboardViewModel @Inject constructor(
     fun loadData() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
-            
+
             val summaryResult = repository.getFinancialSummary()
             val ordersResult = repository.getWorkOrders()
-            
+
             if (ordersResult.isSuccess && summaryResult.isSuccess) {
                 val orders = ordersResult.getOrNull() ?: emptyList()
                 val summary = summaryResult.getOrNull()
-                
+
                 val nonCancelledOrders = orders.filter { it.status != TaskStatus.CANCELLED }
                 val activeOrders = nonCancelledOrders.filter { it.status == TaskStatus.IN_PROGRESS || it.status == TaskStatus.PENDING }
-                
+
                 val activeVehicles = activeOrders.map { it.vehicleId }.distinct().count()
                 val activeCount = activeOrders.size
                 val completedCount = nonCancelledOrders.count { it.status == TaskStatus.FINISHED || it.status == TaskStatus.DELIVERED }
-                
+
                 val recent = orders.sortedByDescending { it.id }.take(4)
 
                 if (summary != null) {

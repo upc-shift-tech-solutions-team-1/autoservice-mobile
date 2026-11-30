@@ -42,20 +42,20 @@ class MechanicOrderExecutionViewModel @Inject constructor(
             val inventoryResult = mechanicRepository.getInventoryItems()
 
             if (orderResult.isSuccess && tasksResult.isSuccess && inventoryResult.isSuccess) {
-                _state.update { 
+                _state.update {
                     it.copy(
                         order = orderResult.getOrNull(),
                         tasks = tasksResult.getOrNull() ?: emptyList(),
                         inventoryItems = inventoryResult.getOrNull() ?: emptyList(),
                         isLoading = false
-                    ) 
+                    )
                 }
             } else {
-                _state.update { 
+                _state.update {
                     it.copy(
                         error = orderResult.exceptionOrNull()?.message ?: tasksResult.exceptionOrNull()?.message ?: inventoryResult.exceptionOrNull()?.message ?: "Error al cargar la orden.",
                         isLoading = false
-                    ) 
+                    )
                 }
             }
         }

@@ -67,12 +67,12 @@ class WorkshopRepositoryImpl @Inject constructor(
         val vehicles = fleetApi.vehicles()
         val mechanics = staffApi.getMechanics()
         val allTasks = taskApi.getTasks()
-        
+
         workshopApi.getWorkOrders().map { order ->
             val customer = customers.find { it.id == order.customerId.toString() }
             val vehicle = vehicles.find { it.id == order.vehicleId }
             val tasks = allTasks.filter { it.workOrderId == order.id }.map { it.toDomain(mechanics) }
-            
+
             val isRisk = order.status == "PENDING" && runCatching {
                 !LocalDate.parse(order.estimatedDate.take(10)).isAfter(LocalDate.now().plusDays(3))
             }.getOrDefault(false)

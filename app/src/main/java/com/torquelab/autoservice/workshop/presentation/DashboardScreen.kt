@@ -458,7 +458,7 @@ fun RecentOrderCard(order: WorkshopWorkOrder) {
                     fontSize = 12.sp
                 )
             }
-            
+
             val (statusBg, statusText) = when (order.status) {
                 TaskStatus.PENDING -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
                 TaskStatus.IN_PROGRESS -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer

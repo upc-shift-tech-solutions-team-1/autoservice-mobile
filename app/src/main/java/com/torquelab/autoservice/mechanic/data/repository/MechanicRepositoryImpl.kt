@@ -53,7 +53,7 @@ class MechanicRepositoryImpl @Inject constructor(
 
                 val completedTasks = orderTasks.count { it.status == "COMPLETED" }
                 val totalTasks = orderTasks.size
-                
+
                 val progress = if (totalTasks > 0) {
                     (completedTasks.toDouble() / totalTasks * 100).toInt()
                 } else {
@@ -102,7 +102,7 @@ class MechanicRepositoryImpl @Inject constructor(
             val vehicle = vehicles.find { it.id == order.vehicleId }
             val completedTasks = tasks.count { it.status == "COMPLETED" }
             val totalTasks = tasks.size
-            
+
             val progress = if (totalTasks > 0) {
                 (completedTasks.toDouble() / totalTasks * 100).toInt()
             } else {
@@ -175,11 +175,11 @@ class MechanicRepositoryImpl @Inject constructor(
                 laborPrice = 0.0,
                 technicalDiagnosis = input.technicalDiagnosis,
                 adminReviewStatus = "SUBMITTED",
-                parts = input.parts.map { 
+                parts = input.parts.map {
                     CreateTaskPartRequest(
                         inventoryItemId = it.inventoryItemId,
                         quantity = it.quantity
-                    ) 
+                    )
                 }
             )
             taskApi.createTask(request)

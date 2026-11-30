@@ -7,7 +7,7 @@ import com.torquelab.autoservice.mechanic.domain.model.MechanicTask
 import com.torquelab.autoservice.workshop.domain.model.TaskStatus
 
 interface MechanicRepository {
-    
+
     suspend fun getOrdersForMechanic(mechanicId: Int): Result<List<MechanicOrder>>
 
     suspend fun getOrderById(orderId: Int): Result<MechanicOrder>

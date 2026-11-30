@@ -138,7 +138,7 @@ fun MechanicOrderExecutionScreen(
                         Column {
                             val vehicleName = state.order?.vehicleName?.takeIf { it.isNotBlank() } ?: "Vehículo"
                             Text(text = vehicleName, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaterialTheme.colorScheme.onSurface)
-                            
+
                             val vehiclePlate = state.order?.vehiclePlate?.takeIf { it.isNotBlank() } ?: "Sin placa"
                             Text(text = vehiclePlate, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
                         }
@@ -273,7 +273,7 @@ fun TaskCard(
         Column(modifier = Modifier.padding(16.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(text = task.description, fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface)
-                
+
                 val statusText = when {
                     task.status == TaskStatus.PENDING && task.adminReviewStatus == "SUBMITTED" -> "ESPERANDO"
                     task.status == TaskStatus.IN_PROGRESS -> "EN EJECUCIÓN"
@@ -294,7 +294,7 @@ fun TaskCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(text = "${task.estimatedTime} min", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            
+
             if (task.parts.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(text = "Materiales: ${task.parts.joinToString { "${it.quantity}x ${it.name}" }}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
