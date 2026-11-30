@@ -60,20 +60,20 @@ android {
     }
 
     buildTypes {
-        debug {
-            enableUnitTestCoverage = true
+    debug {
+        enableUnitTestCoverage = true
+    }
+
+    release {
+        if (releaseSigningReady) {
+            signingConfig = signingConfigs.getByName("autoserviceRelease")
         }
 
-        release {
-            if (releaseSigningReady) {
-                signingConfig = signingConfigs.getByName("autoserviceRelease")
-            }
-
-            optimization {
-                enable = false
-            }
+        optimization {
+            enable = true
         }
     }
+}
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
