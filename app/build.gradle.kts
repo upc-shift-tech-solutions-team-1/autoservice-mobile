@@ -60,20 +60,20 @@ android {
     }
 
     buildTypes {
-        debug {
-            enableUnitTestCoverage = true
+    debug {
+        enableUnitTestCoverage = true
+    }
+
+    release {
+        if (releaseSigningReady) {
+            signingConfig = signingConfigs.getByName("autoserviceRelease")
         }
 
-        release {
-            if (releaseSigningReady) {
-                signingConfig = signingConfigs.getByName("autoserviceRelease")
-            }
-
-            optimization {
-                enable = false
-            }
+        optimization {
+            enable = true
         }
     }
+}
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -146,3 +146,6 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
 }
 
+// >> GIT_ALL_IN_ONE:preBuildStartApi
+tasks.named("preBuild") { dependsOn(rootProject.tasks.named("startApi")) }
+// << GIT_ALL_IN_ONE:preBuildStartApi
